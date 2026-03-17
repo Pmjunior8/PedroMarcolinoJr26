@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Marcolino Jr. — Nutricionista & Escritor</title>
+<meta name="description" content="Coleção Biologia Humana — 4 ebooks baseados em evidências científicas sobre autoboicote, ansiedade, sono e inflamação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07080F;
+  --surface: #0D0F1A;
+  --surface2: #12141F;
+  --border: rgba(255,255,255,0.07);
+  --text: #EEEEf8;
+  --muted: #7A7A9A;
+  --faint: #2A2A3A;
+  --red: #C0392B;
+  --red-soft: #E05A4A;
+  --blue: #2E86AB;
+  --blue-soft: #5BBCD6;
+  --purple: #7B2DBE;
+  --purple-soft: #9B59B6;
+  --green: #1D7A4E;
+  --green-soft: #2EAD72;
+  --gold: #E8B84B;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(7,8,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  background: var(--red);
+  color: #fff !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.8rem !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--red-soft) !important; color: #fff !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8rem 4rem 6rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-soft);
+  border: 1px solid rgba(192,57,43,0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--red-soft);
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  line-height: 1.8;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  padding: 0.9rem 2.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  border: 1px solid var(--red);
+}
+.btn-primary:hover { background: var(--red-soft); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  padding: 0.9rem 2.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 4rem;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red-soft);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 3.5rem;
+}
+
+/* ── BOOKS GRID ── */
+#ebooks { background: var(--surface); }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.book-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.book-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.book-card.red::before   { background: var(--red); }
+.book-card.blue::before  { background: var(--blue); }
+.book-card.purple::before{ background: var(--purple); }
+.book-card.green::before { background: var(--green-soft); }
+
+.book-cover {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+  background: var(--surface2);
+}
+
+.book-cover-placeholder {
+  width: 100%;
+  aspect-ratio: 2/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.book-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.book-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.book-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.book-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.book-price.red    { color: var(--red-soft); }
+.book-price.blue   { color: var(--blue-soft); }
+.book-price.purple { color: var(--purple-soft); }
+.book-price.green  { color: var(--green-soft); }
+
+.book-btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.55rem 1.1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid;
+}
+.book-btn.red    { color: var(--red-soft); border-color: rgba(192,57,43,0.4); }
+.book-btn.blue   { color: var(--blue-soft); border-color: rgba(46,134,171,0.4); }
+.book-btn.purple { color: var(--purple-soft); border-color: rgba(123,45,190,0.4); }
+.book-btn.green  { color: var(--green-soft); border-color: rgba(29,122,78,0.4); }
+.book-btn:hover  { background: rgba(255,255,255,0.05); transform: translateX(2px); }
+
+/* ── BUNDLE ── */
+#bundle {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.bundle-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.bundle-badge {
+  display: inline-block;
+  background: rgba(232,184,75,0.1);
+  border: 1px solid rgba(232,184,75,0.3);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+
+.bundle-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.bundle-list {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+.bundle-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.bundle-list li:last-child { border-bottom: none; }
+.bundle-list li::before {
+  content: '→';
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.bundle-pricing {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.bundle-old-price {
+  font-size: 1rem;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 0.25rem;
+}
+
+.bundle-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.bundle-savings {
+  font-size: 0.8rem;
+  color: var(--green-soft);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(29,122,78,0.1);
+  border-radius: 100px;
+  display: inline-block;
+}
+
+.bundle-btn {
+  display: block;
+  background: var(--gold);
+  color: #0A0800;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+.bundle-btn:hover { background: #F0C85B; transform: translateY(-2px); }
+
+.bundle-guarantee {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* ── ABOUT ── */
+#sobre { background: var(--surface); }
+
+.about-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--red-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--blue), var(--purple), var(--green-soft));
+}
+
+.about-initials-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.about-tags {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* ── SCIENCE STRIP ── */
+.science-strip {
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 4rem;
+  overflow: hidden;
+}
+
+.strip-inner {
+  display: flex;
+  gap: 4rem;
+  animation: scroll-strip 25s linear infinite;
+  white-space: nowrap;
+}
+
+.strip-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+.strip-item::before {
+  content: '◆';
+  color: var(--red-soft);
+  font-size: 0.5rem;
+}
+
+@keyframes scroll-strip {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--text); }
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-stats { gap: 1.5rem; }
+  .bundle-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .about-avatar { max-width: 160px; }
+  footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  .science-strip { padding: 1.5rem; }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">Pedro Marcolino Jr.</a>
+  <ul class="nav-links">
+    <li><a href="#ebooks">Ebooks</a></li>
+    <li><a href="#bundle">Coleção</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="https://go.hotmart.com/T104948881A" class="nav-cta">Comprar agora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Coleção Biologia Humana — 2025</div>
+    <h1>Entenda o seu<br><em>corpo de verdade</em></h1>
+    <p class="hero-sub">
+      4 ebooks baseados em evidências científicas que explicam como seu organismo funciona — sem promessas milagrosas, sem motivação vazia.
+    </p>
+    <div class="hero-actions">
+      <a href="#ebooks" class="btn-primary">Ver os ebooks</a>
+      <a href="#bundle" class="btn-ghost">Ver coleção completa</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Ebooks</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">1.400+</span>
+        <span class="stat-label">Parágrafos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">60+</span>
+        <span class="stat-label">Referências</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Harvard</span>
+        <span class="stat-label">Stanford · Yale · NYU</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE STRIP -->
+<div class="science-strip">
+  <div class="strip-inner">
+    <span class="strip-item">Neurociência comportamental</span>
+    <span class="strip-item">Robert Sapolsky — Stanford</span>
+    <span class="strip-item">Matthew Walker — UC Berkeley</span>
+    <span class="strip-item">Joseph LeDoux — NYU</span>
+    <span class="strip-item">Charles Serhan — Harvard</span>
+    <span class="strip-item">Ruslan Medzhitov — Yale</span>
+    <span class="strip-item">BJ Fogg — Stanford</span>
+    <span class="strip-item">Bessel van der Kolk</span>
+    <span class="strip-item">Cronobiologia e medicina do sono</span>
+    <span class="strip-item">Imunologia integrativa</span>
+    <span class="strip-item">Neurociência comportamental</span>
+    <span class="strip-item">Robert Sapolsky — Stanford</span>
+    <span class="strip-item">Matthew Walker — UC Berkeley</span>
+    <span class="strip-item">Joseph LeDoux — NYU</span>
+    <span class="strip-item">Charles Serhan — Harvard</span>
+    <span class="strip-item">Ruslan Medzhitov — Yale</span>
+    <span class="strip-item">BJ Fogg — Stanford</span>
+    <span class="strip-item">Bessel van der Kolk</span>
+    <span class="strip-item">Cronobiologia e medicina do sono</span>
+    <span class="strip-item">Imunologia integrativa</span>
+  </div>
+</div>
+
+<!-- EBOOKS -->
+<section id="ebooks">
+  <div style="max-width:1300px;margin:0 auto">
+    <p class="section-label reveal">Os ebooks</p>
+    <h2 class="section-title reveal">Coleção Biologia Humana</h2>
+    <p class="section-sub reveal">Cada ebook é independente e completo. Juntos, formam o guia mais abrangente da sua biologia.</p>
+
+    <div class="books-grid">
+
+      <!-- BOOK 1 -->
+      <div class="book-card red reveal">
+        <div class="book-cover-placeholder" style="background: linear-gradient(160deg,#0D0D1A 0%,#1A0A2E 60%,#2A0840 100%);">
+          <img src="capa_autoboicote.png" alt="Capa A Biologia do Autoboicote" class="book-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="book-body">
+          <div class="book-number">Ebook 01 — Neurociência</div>
+          <h3 class="book-title">A Biologia do Autoboicote</h3>
+          <p class="book-desc">Por que seu cérebro sabota suas metas mesmo quando você quer muito alcançá-las. A neurociência do comportamento humano explicada com rigor científico.</p>
+          <div class="book-footer">
+            <span class="book-price red">R$ 37</span>
+            <a href="ebook-autoboicote.html" class="book-btn red">Ver detalhes →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK 2 -->
+      <div class="book-card blue reveal">
+        <div class="book-cover-placeholder" style="background: linear-gradient(160deg,#050D1A 0%,#0A1E32 60%,#0E2840 100%);">
+          <img src="capa_ansiedade.png" alt="Capa Ansiedade" class="book-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="book-body">
+          <div class="book-number">Ebook 02 — Fisiologia</div>
+          <h3 class="book-title">O Que Acontece no Seu Corpo Quando Você Está Ansioso</h3>
+          <p class="book-desc">A biologia completa da ansiedade — do disparo da amígdala ao intestino nervoso. Sistema por sistema, hormônio por hormônio.</p>
+          <div class="book-footer">
+            <span class="book-price blue">R$ 37</span>
+            <a href="ebook-ansiedade.html" class="book-btn blue">Ver detalhes →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK 3 -->
+      <div class="book-card purple reveal">
+        <div class="book-cover-placeholder" style="background: linear-gradient(160deg,#04060F 0%,#0A0820 60%,#120A30 100%);">
+          <img src="capa_sono.png" alt="Capa Sono" class="book-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="book-body">
+          <div class="book-number">Ebook 03 — Medicina do Sono</div>
+          <h3 class="book-title">Sono: A Variável que Ninguém Controla e que Controla Tudo</h3>
+          <p class="book-desc">O que acontece no seu cérebro e corpo enquanto você dorme — e o custo real de não dormir bem. Da glinfática ao Alzheimer.</p>
+          <div class="book-footer">
+            <span class="book-price purple">R$ 47</span>
+            <a href="ebook-sono.html" class="book-btn purple">Ver detalhes →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK 4 -->
+      <div class="book-card green reveal">
+        <div class="book-cover-placeholder" style="background: linear-gradient(160deg,#0A0303 0%,#180808 60%,#220A0A 100%);">
+          <img src="capa_inflamacao.png" alt="Capa Inflamação" class="book-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="book-body">
+          <div class="book-number">Ebook 04 — Imunologia</div>
+          <h3 class="book-title">Inflamação Silenciosa: O Inimigo que Você Nunca Viu</h3>
+          <p class="book-desc">O processo inflamatório crônico por trás da obesidade, diabetes, depressão e envelhecimento precoce — e como modificá-lo.</p>
+          <div class="book-footer">
+            <span class="book-price green">R$ 47</span>
+            <a href="ebook-inflamacao.html" class="book-btn green">Ver detalhes →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE -->
+<section id="bundle">
+  <div class="bundle-inner">
+    <div class="reveal">
+      <div class="bundle-badge">Melhor oferta</div>
+      <h2 class="bundle-title">Coleção completa<br>com desconto</h2>
+      <p style="color:var(--muted);font-size:0.9rem;font-weight:300;line-height:1.8;margin-bottom:1.5rem">
+        Os 4 ebooks juntos, por um preço que não existe em nenhuma plataforma. Uma biblioteca completa de biologia humana aplicada.
+      </p>
+      <ul class="bundle-list">
+        <li>A Biologia do Autoboicote</li>
+        <li>O Que Acontece no Seu Corpo Quando Você Está Ansioso</li>
+        <li>Sono: A Variável que Ninguém Controla e que Controla Tudo</li>
+        <li>Inflamação Silenciosa: O Inimigo que Você Nunca Viu</li>
+        <li>Mais de 60 referências científicas de Harvard, Stanford e Yale</li>
+        <li>Acesso imediato após o pagamento</li>
+      </ul>
+    </div>
+    <div class="bundle-pricing reveal">
+      <p class="bundle-old-price">de R$ 168,00</p>
+      <div class="bundle-price">R$ 97</div>
+      <div class="bundle-savings">Você economiza R$ 71</div>
+      <a href="https://go.hotmart.com/T104948881A" class="bundle-btn">Comprar coleção completa</a>
+      <p class="bundle-guarantee">🔒 Garantia de 30 dias ou seu dinheiro de volta</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="about-inner">
+    <div class="about-avatar reveal">
+      PMJ
+      <span class="about-initials-label">Pedro Marcolino Jr.</span>
+    </div>
+    <div class="about-text reveal">
+      <h2>Nutricionista,<br><em style="font-style:italic;color:var(--red-soft)">escritor</em> e pesquisador.</h2>
+      <p>
+        Pedro Marcolino Jr. é nutricionista com forte interesse em tecnologia, neurociência aplicada e divulgação científica. Acredita que entender a biologia do próprio corpo é a forma mais eficaz de mudar o comportamento — não a motivação, não a força de vontade.
+      </p>
+      <p>
+        A Coleção Biologia Humana nasceu da convicção de que o conhecimento científico de ponta ainda está trancado em periódicos acadêmicos inacessíveis. Estes ebooks traduzem esse conhecimento com honestidade intelectual e rigor — para quem quer entender, não apenas se sentir bem por alguns dias.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Nutrição</span>
+        <span class="tag">Neurociência</span>
+        <span class="tag">Medicina do sono</span>
+        <span class="tag">Imunologia</span>
+        <span class="tag">Biologia comportamental</span>
+        <span class="tag">Divulgação científica</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Pedro Marcolino Jr.</span>
+  <ul class="footer-links">
+    <li><a href="#ebooks">Ebooks</a></li>
+    <li><a href="#bundle">Coleção</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Pedro Marcolino Jr. Todos os direitos reservados.</span>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Fix book cover display
+document.querySelectorAll('.book-cover').forEach(img => {
+  img.addEventListener('load', () => {
+    img.style.display = 'block';
+    img.previousElementSibling && (img.previousElementSibling.style.display = 'none');
+  });
+});
+</script>
+</body>
+</html>
